@@ -1,29 +1,37 @@
 name: Food App CI
+
 on:
   push:
     branches: [main]
   pull_request:
+
 env:
   SHOP_NAME: Tasty Cafe
+
 jobs:
   ci:
     runs-on: ubuntu-latest
     steps:
       - name: Get my code
         uses: actions/checkout@v7
+
       - name: Set up Node
         uses: actions/setup-node@v7
         with:
           node-version: 24
 
-                - name: Install packages
+      - name: Install packages
         run: npm ci
+
       - name: Test
         run: npm test
+
       - name: Build
         run: npm run build
+
       - name: Save the build
         uses: actions/upload-artifact@v7
         with:
           name: food-app
           path: dist
+
